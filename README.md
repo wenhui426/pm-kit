@@ -187,11 +187,11 @@ pm-kit/
 
 ## 环境与校验
 
-日常使用需要能读取本地文件的 AI Agent。处理截图需要图像理解能力；验证原型需要浏览器；生成工程或特定文件格式需要相应运行工具。
+**日常使用**。用能读取本地文件的 AI Agent 即可开始梳理需求、做材料分析或写 PRD，这些任务无需 Python 或运行测试。处理截图需要模型能读图，验证原型需要浏览器，生成工程或特定文件格式需要相应工具。
 
 流程图模块的 draw.io → SVG HTML 脚本只依赖 Python 标准库；PNG 还需要本机 Chrome、Edge 或 Chromium，可指定浏览器路径。只需文字或简短 Mermaid 时不强制生成图文件。默认格式、导出命令及基础图形支持范围见 [flowchart-diagram 模块说明](modules/flowchart-diagram/README.md)。
 
-资源和记录校验使用 Python；完整 Schema 校验需要 `jsonschema`。如需运行校验工具，可在自己的 Python 环境中安装：
+**维护与测试**。运行资源校验、记录校验或项目测试时，需要 Python 和 `jsonschema`。测试用于维护技能包，运行方式见 [扩展操作手册](references/extension-playbook.md)。在 Python 环境中安装依赖：
 
 ```sh
 python -m pip install "jsonschema>=4.18"

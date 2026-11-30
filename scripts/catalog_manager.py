@@ -387,6 +387,13 @@ def command_discover(root: Path) -> int:
 
 
 def command_validate(root: Path) -> int:
+    catalog = root / "catalog"
+    if not (catalog / "_schemas").is_dir() or not any(
+        (catalog / namespace).is_dir() for namespace in ("built-in", "local")
+    ):
+        error = f"{root}: not a pm-kit catalog root (expected catalog/_schemas and catalog/built-in or catalog/local)"
+        print_json({"count": 0, "resources": [], "errors": [error]})
+        return 2
     if jsonschema is None:
         print(
             "cannot validate: python package 'jsonschema' is not installed. "

@@ -95,6 +95,17 @@ class CatalogManagerTest(unittest.TestCase):
         payload = json.loads(out)
         return " | ".join(payload["errors"])
 
+    def test_validate_rejects_wrong_root_but_accepts_empty_catalog(self):
+        wrong_root = self.root.parent
+        code, out, _ = self.run_command(cm.command_validate, wrong_root)
+        self.assertEqual(code, 2)
+        self.assertIn("not a pm-kit catalog root", json.loads(out)["errors"][0])
+        self.assertIn(str(wrong_root), json.loads(out)["errors"][0])
+
+        code, out, _ = self.run_command(cm.command_validate, self.root)
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out), {"count": 0, "resources": [], "errors": []})
+
     # --- A2: 脚手架必须和文档一致 -----------------------------------------
 
     def test_scaffold_creates_the_documented_scenario_files(self):

@@ -1,4 +1,4 @@
-﻿{
+{
   "schema_version": "1.0",
   "description": "pm-kit 可调度的产品经理能力。instruction 一律相对 pm-kit 根目录解析；能力自己提到的 assets/、references/、design-specs/ 和 scripts/ 相对该能力的 resource_base 解析。新增能力只需在本文件登记，不需要修改 SKILL.md。",
   "capabilities": [
